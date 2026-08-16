@@ -1,0 +1,12 @@
+# Bundle patch applied when this package is added to a dsh profile
+# (`dsh plugin --profile <name> add dsh-web-search-dashscope`).
+# Mounts the DashScope search provider and selects it on the web seam.
+# The provider reads $DASHSCOPE_API_KEY from the launch environment.
+
+- insert:
+    - id: web-search-dashscope
+      name: 'dsh-web-search-dashscope'
+
+- id: web
+  config:
+    searchProvider: dashscope
